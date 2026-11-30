@@ -13,14 +13,14 @@ def main(pagina:ft.Page):
             pagina.navigate("/projetos")
 
         elif item_clicado == 1:
-            pagina.navigate("/logs")
+            pagina.navigate("/registros")
 
         elif item_clicado == 4:
             pagina.navigate("/login")
 
     barra_navegacao = ft.NavigationBar(destinations=[
                                     ft.NavigationBarDestination(icon=ft.Icons.FOLDER_OPEN, label="Projetos"),
-                                    ft.NavigationBarDestination(icon=ft.Icons.ADD, label="Logs"),
+                                    ft.NavigationBarDestination(icon=ft.Icons.HISTORY, label="Registros"),
                                     ft.NavigationBarDestination(icon=ft.Icons.EXIT_TO_APP, label="Sair")],
                                     on_change=navegacao,
                                     height=53)
@@ -46,7 +46,7 @@ def main(pagina:ft.Page):
             tela_projetos.navigation_bar = barra_navegacao
             pagina.views.append(tela_projetos)
 
-        elif pagina.route == "/logs":
+        elif pagina.route == "/registros":
             tela_log = Logs(pagina)
             tela_log.navigation_bar = barra_navegacao
             pagina.views.append(tela_log)
