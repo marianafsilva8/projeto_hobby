@@ -8,7 +8,7 @@ class CadastroView(ft.View):
         self.pagina = pagina
 
         self.route = "/cadastro"
-        self.bgcolor = "#991B1B"
+        self.bgcolor = "#FF746C"
         self.vertical_alignment = ft.MainAxisAlignment.CENTER
         self.horizontal_alignment = ft.CrossAxisAlignment.CENTER
 
@@ -35,19 +35,19 @@ class CadastroView(ft.View):
         botao_cadastrar = ft.Button(
             content="CADASTRAR",
             width=250,
-            color="#00008B",
+            color="#991B1B",
             on_click=self.cadastrar,
             style=ft.ButtonStyle(
-            side=ft.BorderSide(2, "#DCE5EF"),))
+            side=ft.BorderSide(2, "#E04F3E"),))
 
 
         botao_voltar = ft.Button(
             content="VOLTE PARA O LOGIN",
             width=250,
-            color="#00008B",
+            color="#991B1B",
             on_click=self.ir_para_login,
             style=ft.ButtonStyle(
-            side=ft.BorderSide(2, "#DCE5EF"),))
+            side=ft.BorderSide(2, "#E04F3E"),))
 
 
         self.controls = [
