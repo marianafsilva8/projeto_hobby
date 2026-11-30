@@ -1,4 +1,4 @@
-from model.projetos import Projetos
+from model.logs import Logs
 
-projeto = Projetos().adicionar("Nissan Skyline GT-R (R34)", "1/24", "Em andamento")
-print(projeto)
+log = Logs().adicionar("1", "2.55")
+print(log)
