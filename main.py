@@ -2,6 +2,7 @@ import flet as ft
 from view.login_view import LoginUsuarioView
 from view.cadastro_view import CadastroView
 from view.principal_view import Principal
+from view.projetos_view import Projetos
 
 
 def main(pagina:ft.Page):
