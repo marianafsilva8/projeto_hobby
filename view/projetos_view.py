@@ -51,38 +51,38 @@ class Projetos(ft.View):
                        titulo_lista,
                        coluna_lista_projeto]
 
-    def cadastrar_categoria(self):
-        nome_categoria = self.campo_nome_kit.value
+    def cadastrar_projetos(self):
+        nome_projeto = self.campo_nome_kit.value
 
-        resultado = ProjetosModel().adicionar(nome_categoria, self.id_usuario)
+        resultado = ProjetosModel().adicionar(nome_projeto, self.id_projeto)
 
         if resultado:
             self.pagina.show_dialog(ft.SnackBar(content=ft.Text("Cadastro efetuado com sucesso!"),bgcolor="#9DD6AD"))
         else:
             self.pagina.show_dialog(ft.SnackBar(content=ft.Text("ERRO AO CADASTRAR!"),bgcolor="#FF6961"))
 
-        self.atualizar_lista_categorias()
+        self.atualizar_projetos()
 
 
-    def atualizar_lista_categorias (self):
-        self.lista_categorias.clear()
-        categorias = ProjetosModel().recuperar(self.id_usuario)
+    def atualizar_projetos (self):
+        self.lista_projetos.clear()
+        projetos = ProjetosModel().recuperar(self.id_usuario)
 
-        for categoria in categorias:
-            nome_categoria = categoria.get("nome")
-            texto = ft.Text(value=nome_categoria)
-            linha_categoria = ft.Row(controls=[texto,
+        for projeto in projetos:
+            nome_projeto = projeto.get("nome")
+            texto = ft.Text(value=nome_projeto)
+            linha_projeto = ft.Row(controls=[texto,
                                                ft.IconButton(icon=ft.Icons.DELETE,
-                                                             key=categoria.get("id_categoria"),
-                                                             on_click=self.excluir_categoria)],
+                                                             key=projeto.get("id_projeto"),
+                                                             on_click=self.excluir_projeto)],
                                                alignment="CENTER")
-            self.lista_categorias.append(linha_categoria)
+            self.lista_projetos.append(linha_projeto)
 
         self.page.update()
 
-    def excluir_categoria(self, botao_excluir):
-        id_categoria = botao_excluir.control.key
+    def excluir_projeto(self, botao_excluir):
+        id_projeto = botao_excluir.control.key
 
-        ProjetosModel().excluir(id_categoria)
+        ProjetosModel().excluir(id_projeto)
 
-        self.atualizar_lista_categorias()
+        self.atualizar_projetos()
