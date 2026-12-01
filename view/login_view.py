@@ -8,9 +8,23 @@ class LoginUsuarioView(ft.View):
 
         self.pagina = pagina
 
-        self.bgcolor = "#FF746C"
+        self.bgcolor = "#E8D8C3"
         self.vertical_alignment = "CENTER"
         self.horizontal_alignment = "CENTER"
+
+        #Coloca a logo na tela de login e deixa a logo circular
+        logo = ft.Container(
+                    content=ft.Image(
+                        src="img/HobbyFlow Planner Emblem.png",
+                        width=140,
+                        height=140,
+                        fit=ft.BoxFit.COVER,
+                    ),
+                    width=140,
+                    height=140,
+                    border_radius=70,
+                    clip_behavior=ft.ClipBehavior.ANTI_ALIAS,
+                )
 
         titulo = ft.Text(value="Login Usuario",
                          size=18)
@@ -35,7 +49,8 @@ class LoginUsuarioView(ft.View):
                                     style=ft.ButtonStyle(
                                     side=ft.BorderSide(2, "#E04F3E"),))
 
-        self.controls = [titulo, 
+        self.controls = [logo,
+                         titulo, 
                          self.campo_usuario, 
                          self.campo_senha, 
                          botao_cadastrar, 
