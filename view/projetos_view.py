@@ -34,7 +34,7 @@ class Projetos(ft.View):
         botao_cadastrar = ft.Button(content="Incluir",
                                     width=250,
                                     color="#991B1B",
-                                    on_click=self.cadastrar_categoria)
+                                    on_click=self.cadastrar_projetos)
 
         self.lista_projeto = []
 
