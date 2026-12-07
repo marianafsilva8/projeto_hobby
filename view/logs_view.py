@@ -11,7 +11,7 @@ class Logs(ft.View):
         self.pagina = pagina
         self.route = "/registros"
 
-        self.bgcolor = "#FF746C"
+        self.bgcolor = "#E8D8C3"
         self.vertical_alignment = "CENTER"
         self.horizontal_alignment = "CENTER"
 
