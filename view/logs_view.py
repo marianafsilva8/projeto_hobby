@@ -26,7 +26,7 @@ class Logs(ft.View):
         self.campo_horas = ft.TextField(label="HORAS",
                                                     width=250)
 
-        botao_incluir = ft.Button(content="Incluir",
+        botao_tempo = ft.Button(content="Registrar Tempo",
                                     width=250,
                                     color="#991B1B",
                                     on_click=self.cadastrar_logs)
@@ -38,7 +38,7 @@ class Logs(ft.View):
         self.controls=[titulo,
                        self.campo_id_projeto,
                        self.campo_horas,
-                       botao_incluir,
+                       botao_tempo,
                        titulo_lista,
                        self.lista_logs]
 
