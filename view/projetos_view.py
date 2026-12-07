@@ -36,10 +36,11 @@ class Projetos(ft.View):
                                     color="#991B1B",
                                     on_click=self.cadastrar_projetos)
 
-        self.lista_projeto = []
-
-        coluna_lista_projeto = ft.Column(controls=self.lista_projeto)
-
+        self.coluna_lista_projeto = ft.Column(
+                                            controls=[],
+                                            horizontal_alignment="CENTER"
+                                        )
+        
         titulo_lista= ft.Text(value="KITS CADASTRADOS")
 
         self.controls=[titulo,
@@ -49,12 +50,14 @@ class Projetos(ft.View):
                        self.campo_status_projeto,
                        botao_cadastrar,
                        titulo_lista,
-                       coluna_lista_projeto]
+                       self.coluna_lista_projeto]
 
     def cadastrar_projetos(self):
         nome_projeto = self.campo_nome_kit.value
+        escala = self.campo_escala_projeto.value
+        status = self.campo_status_projeto.value
 
-        resultado = ProjetosModel().adicionar(nome_projeto, self.id_projeto)
+        resultado = ProjetosModel().adicionar(nome_projeto, escala, status)
 
         if resultado:
             self.pagina.show_dialog(ft.SnackBar(content=ft.Text("Cadastro efetuado com sucesso!"),bgcolor="#9DD6AD"))
@@ -65,20 +68,23 @@ class Projetos(ft.View):
 
 
     def atualizar_projetos (self):
-        self.lista_projetos.clear()
-        projetos = ProjetosModel().recuperar(self.id_usuario)
+        self.coluna_lista_projeto.controls.clear()
+        projetos = ProjetosModel().recuperar_todos()
 
         for projeto in projetos:
-            nome_projeto = projeto.get("nome")
+            id_projeto = projeto["id"]
+            nome_projeto = projeto["nome_kit"]
+
             texto = ft.Text(value=nome_projeto)
+
             linha_projeto = ft.Row(controls=[texto,
                                                ft.IconButton(icon=ft.Icons.DELETE,
-                                                             key=projeto.get("id_projeto"),
+                                                             key=id_projeto,
                                                              on_click=self.excluir_projeto)],
                                                alignment="CENTER")
-            self.lista_projetos.append(linha_projeto)
+            self.coluna_lista_projeto.controls.append(linha_projeto)
 
-        self.page.update()
+        self.pagina.update()
 
     def excluir_projeto(self, botao_excluir):
         id_projeto = botao_excluir.control.key
