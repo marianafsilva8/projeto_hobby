@@ -1,9 +1,6 @@
 import flet as ft
 from model.logs_model import Logs as LogsModel
 
-import flet as ft
-from model.projetos_model import Projetos as ProjetosModel
-
 class Logs(ft.View):
     def __init__(self, pagina:ft.Page):
         super().__init__()
@@ -34,9 +31,7 @@ class Logs(ft.View):
                                     color="#991B1B",
                                     on_click=self.cadastrar_logs)
 
-        self.lista_logs = []
-
-        coluna_lista_projeto = ft.Column()
+        self.lista_logs = ft.Column()
 
         titulo_lista= ft.Text(value="REGISTROS DO TEMPO")
 
@@ -48,8 +43,8 @@ class Logs(ft.View):
                        self.lista_logs]
 
     def cadastrar_logs(self):
-        projeto_id = self.campo_id_projeto.value
-        horas = self.campo_horas.value
+        projeto_id = int(self.campo_id_projeto.value)
+        horas = float(self.campo_horas.value)
 
         resultado = LogsModel().adicionar(projeto_id, horas)
 
@@ -61,29 +56,32 @@ class Logs(ft.View):
         self.atualizar_logs(projeto_id)
 
 
-    def atualizar_logs (self):
-        self.lista_logs.clear()
+    def atualizar_logs (self, projeto_id):
+        self.lista_logs.controls.clear()
         logs = LogsModel().recuperar(projeto_id)
 
         for log in logs:
-            projeto_id = log[0]
-            horas = log[1]
+            id_log = log["id"]
+            projeto_id = log["projeto_id"]
+            horas = log["horas"]
             
-            texto = ft.Text(value=projeto_id,
-                            value=horas)
+            texto = ft.Text(
+                    value=f"Projeto: {projeto_id} | Horas: {horas}")
 
             linha_log = ft.Row(controls=[texto,
                                                ft.IconButton(icon=ft.Icons.DELETE,
-                                                             key=projeto_id,
+                                                             key=id_log,
                                                              on_click=self.excluir_log)],
                                                alignment="CENTER")
-            self.lista_logs.append(linha_log)
+            self.lista_logs.controls.append(linha_log)
 
-        self.page.update()
+        self.pagina.update()
 
     def excluir_log(self, botao_excluir):
         id_log = botao_excluir.control.key
 
+        projeto_id = int(self.campo_id_projeto.value)
+
         resultado = LogsModel().excluir(id_log)
 
-        self.atualizar_logs(id_log)
+        self.atualizar_logs(projeto_id)
