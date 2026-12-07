@@ -22,8 +22,6 @@ class Logs(ft.View):
         titulo = ft.Text(value="TELA DE REGISTROS",
                          size=18)
 
-        self.campo_id = ft.TextField(label="ID",
-                                            width=250)
 
         self.campo_id_projeto = ft.TextField(label="ID DO PROJETO",
                                                     width=250)
@@ -36,52 +34,56 @@ class Logs(ft.View):
                                     color="#991B1B",
                                     on_click=self.cadastrar_logs)
 
-        self.lista_projeto = []
+        self.lista_logs = []
 
-        coluna_lista_projeto = ft.Column(controls=self.lista_projeto)
+        coluna_lista_projeto = ft.Column()
 
         titulo_lista= ft.Text(value="REGISTROS DO TEMPO")
 
         self.controls=[titulo,
-                       self.campo_id,
                        self.campo_id_projeto,
                        self.campo_horas,
                        botao_incluir,
                        titulo_lista,
-                       coluna_lista_projeto]
+                       self.lista_logs]
 
     def cadastrar_logs(self):
-        nome_projeto = self.campo_nome_kit.value
+        projeto_id = self.campo_id_projeto.value
+        horas = self.campo_horas.value
 
-        resultado = ProjetosModel().adicionar(nome_projeto, self.id_projeto)
+        resultado = LogsModel().adicionar(projeto_id, horas)
 
         if resultado:
             self.pagina.show_dialog(ft.SnackBar(content=ft.Text("Cadastro efetuado com sucesso!"),bgcolor="#9DD6AD"))
         else:
             self.pagina.show_dialog(ft.SnackBar(content=ft.Text("ERRO AO CADASTRAR!"),bgcolor="#FF6961"))
 
-        self.atualizar_logs()
+        self.atualizar_logs(projeto_id)
 
 
     def atualizar_logs (self):
-        self.lista_projetos.clear()
-        projetos = ProjetosModel().recuperar(self.id_projeto)
+        self.lista_logs.clear()
+        logs = LogsModel().recuperar(projeto_id)
 
-        for projeto in projetos:
-            nome_projeto = projeto.get("nome")
-            texto = ft.Text(value=nome_projeto)
-            linha_projeto = ft.Row(controls=[texto,
+        for log in logs:
+            projeto_id = log[0]
+            horas = log[1]
+            
+            texto = ft.Text(value=projeto_id,
+                            value=horas)
+
+            linha_log = ft.Row(controls=[texto,
                                                ft.IconButton(icon=ft.Icons.DELETE,
-                                                             key=projeto.get("id_projeto"),
-                                                             on_click=self.excluir_projeto)],
+                                                             key=projeto_id,
+                                                             on_click=self.excluir_log)],
                                                alignment="CENTER")
-            self.lista_projetos.append(linha_projeto)
+            self.lista_logs.append(linha_log)
 
         self.page.update()
 
-    def excluir_projeto(self, botao_excluir):
-        id_projeto = botao_excluir.control.key
+    def excluir_log(self, botao_excluir):
+        id_log = botao_excluir.control.key
 
-        ProjetosModel().excluir(id_projeto)
+        resultado = LogsModel().excluir(id_log)
 
-        self.atualizar_projetos()
+        self.atualizar_logs(id_log)
