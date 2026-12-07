@@ -17,7 +17,7 @@ def main(pagina:ft.Page):
         elif item_clicado == 1:
             pagina.navigate("/registros")
 
-        elif item_clicado == 4:
+        elif item_clicado == 2:
             pagina.navigate("/login")
 
     barra_navegacao = ft.NavigationBar(destinations=[
