@@ -31,7 +31,7 @@ class Projetos(ft.View):
         self.campo_status_projeto = ft.TextField(label="STATUS DO PROJETO",
                                                     width=250)
 
-        botao_cadastrar = ft.Button(content="Incluir",
+        botao_incluir = ft.Button(content="Incluir",
                                     width=250,
                                     color="#991B1B",
                                     on_click=self.cadastrar_projetos)
@@ -48,7 +48,7 @@ class Projetos(ft.View):
                        self.campo_nome_kit,
                        self.campo_escala_projeto,
                        self.campo_status_projeto,
-                       botao_cadastrar,
+                       botao_incluir,
                        titulo_lista,
                        self.coluna_lista_projeto]
 

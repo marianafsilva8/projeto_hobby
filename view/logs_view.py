@@ -31,10 +31,10 @@ class Logs(ft.View):
         self.campo_horas = ft.TextField(label="HORAS",
                                                     width=250)
 
-        botao_cadastrar = ft.Button(content="Incluir",
+        botao_incluir = ft.Button(content="Incluir",
                                     width=250,
                                     color="#991B1B",
-                                    on_click=self.cadastrar_categoria)
+                                    on_click=self.cadastrar_logs)
 
         self.lista_projeto = []
 
@@ -46,7 +46,7 @@ class Logs(ft.View):
                        self.campo_id,
                        self.campo_id_projeto,
                        self.campo_horas,
-                       botao_cadastrar,
+                       botao_incluir,
                        titulo_lista,
                        coluna_lista_projeto]
 
