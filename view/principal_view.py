@@ -10,7 +10,7 @@ class Principal(ft.View):
         dados_usuario = pagina.session.store.get("usuario_logado")
         nome_usuario = dados_usuario.get("login")
 
-        self.bgcolor = "#E8D8C3"
+        self.bgcolor = "#F4F6F8"
         self.vertical_alignment = "CENTER"
         self.horizontal_alignment = "CENTER"
 

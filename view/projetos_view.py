@@ -8,7 +8,7 @@ class Projetos(ft.View):
         self.pagina = pagina
         self.route = "/projetos"
 
-        self.bgcolor = "#E8D8C3"
+        self.bgcolor = "#F4F6F8"
         self.vertical_alignment = "CENTER"
         self.horizontal_alignment = "CENTER"
 
@@ -17,7 +17,9 @@ class Projetos(ft.View):
 
 
         titulo = ft.Text(value="TELA DE PROJETOS",
-                         size=18)
+                        size=18,
+                        weight=ft.FontWeight.BOLD,
+                        color="#1F2937")
 
         self.campo_id_projeto = ft.TextField(label="ID DO PROJETO",
                                             width=250)

@@ -8,7 +8,7 @@ class LoginUsuarioView(ft.View):
 
         self.pagina = pagina
 
-        self.bgcolor = "#E8D8C3"
+        self.bgcolor = "#F4F6F8"
         self.vertical_alignment = "CENTER"
         self.horizontal_alignment = "CENTER"
 
@@ -27,7 +27,9 @@ class LoginUsuarioView(ft.View):
                 )
 
         titulo = ft.Text(value="Login Usuario",
-                         size=18)
+                        size=18,
+                        weight=ft.FontWeight.BOLD,
+                        color="#1F2937",)
         
         self.campo_usuario = ft.TextField(label="Usuario")
         self.campo_senha = ft.TextField(label="Senha",
@@ -40,14 +42,14 @@ class LoginUsuarioView(ft.View):
                                     color="#991B1B",
                                     on_click=self.ir_para_cadastro,
                                     style=ft.ButtonStyle(
-                                    side=ft.BorderSide(2, "#E04F3E"),))
+                                    side=ft.BorderSide(2, "#7B0000"),))
         
         botao_entrar = ft.Button(content="Entrar",
                                     width=250,
                                     color="#991B1B",
                                     on_click=self.entrar,
                                     style=ft.ButtonStyle(
-                                    side=ft.BorderSide(2, "#E04F3E"),))
+                                    side=ft.BorderSide(2, "#7B0000"),))
 
         self.controls = [logo,
                          titulo, 
