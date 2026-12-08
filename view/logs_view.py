@@ -1,5 +1,6 @@
 import flet as ft
 from model.logs_model import Logs as LogsModel
+from model.projetos_model import Projetos
 
 class Logs(ft.View):
     def __init__(self, pagina:ft.Page):
@@ -42,18 +43,49 @@ class Logs(ft.View):
                        titulo_lista,
                        self.lista_logs]
 
-    def cadastrar_logs(self):
-        projeto_id = int(self.campo_id_projeto.value)
-        horas = float(self.campo_horas.value)
+    def cadastrar_logs(self, e):
+        try:
+            projeto_id = int(self.campo_id_projeto.value)
+            horas = float(self.campo_horas.value)
 
-        resultado = LogsModel().adicionar(projeto_id, horas)
+            
+            projeto = Projetos.recuperar_por_id(projeto_id)
 
-        if resultado:
-            self.pagina.show_dialog(ft.SnackBar(content=ft.Text("Cadastro efetuado com sucesso!"),bgcolor="#9DD6AD"))
-        else:
-            self.pagina.show_dialog(ft.SnackBar(content=ft.Text("ERRO AO CADASTRAR!"),bgcolor="#FF6961"))
+            if not projeto:
+                self.pagina.show_dialog(
+                    ft.SnackBar(
+                        content=ft.Text("ID do projeto não encontrado!"),
+                        bgcolor="#FF6961"))
+                return
 
-        self.atualizar_logs(projeto_id)
+            if horas <= 0:
+                self.pagina.show_dialog(
+                    ft.SnackBar(
+                        content=ft.Text("Informe horas válidas!"),
+                        bgcolor="#FF6961"))
+                return
+
+            resultado = LogsModel().adicionar(projeto_id, horas)
+
+            if resultado:
+                self.pagina.show_dialog(
+                    ft.SnackBar(
+                        content=ft.Text("Cadastro efetuado com sucesso!"),
+                        bgcolor="#9DD6AD"))
+
+                self.atualizar_logs(projeto_id)
+
+            else:
+                self.pagina.show_dialog(
+                    ft.SnackBar(
+                        content=ft.Text("ERRO AO CADASTRAR!"),
+                        bgcolor="#FF6961"))
+
+        except (ValueError, TypeError):
+            self.pagina.show_dialog(
+                ft.SnackBar(
+                    content=ft.Text("Preencha os campos corretamente!"),
+                    bgcolor="#FF6961"))
 
 
     def atualizar_logs (self, projeto_id):

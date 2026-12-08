@@ -1,4 +1,5 @@
 from database.conexao import Conexao
+
 class Logs:
     def __init__(self):
         pass
